@@ -6,7 +6,8 @@
     "dev": "next dev -H 0.0.0.0 -p 8080",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "verify:firebase": "node scripts/verify-firebase-config.js"
   },
   "dependencies": {
     "firebase": "^13.3.0",
@@ -25,6 +26,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "tailwindcss": "^4",

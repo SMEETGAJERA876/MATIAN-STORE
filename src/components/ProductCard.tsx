@@ -52,19 +52,24 @@ export default function ProductCard({ product, defaultSize }: ProductCardProps) 
             <span className="absolute top-2 left-2 z-10 rounded-md bg-rose-600 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-2xs">
               OUT OF STOCK
             </span>
-          ) : isLowStock ? (
-            <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 items-start">
-              <span className="rounded-md bg-[#0645B5] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-2xs">
-                {currentDiscount || (product.discountPercentage ? `${product.discountPercentage}% OFF` : "NEW")}
-              </span>
-              <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow-2xs animate-pulse">
-                Only {remainingStock} left
-              </span>
-            </div>
           ) : (
-            <span className="absolute top-2 left-2 z-10 rounded-md bg-[#0645B5] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-2xs">
-              {currentDiscount || (product.discountPercentage ? `${product.discountPercentage}% OFF` : "NEW")}
-            </span>
+            <div className="absolute top-2 left-2 z-10 flex flex-col gap-1 items-start">
+              {product.isNewArrival && (
+                <span className="rounded-md bg-[#0645B5] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-2xs">
+                  NEW
+                </span>
+              )}
+              {currentDiscount && (
+                <span className="rounded-md bg-emerald-500 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shadow-2xs">
+                  {currentDiscount}
+                </span>
+              )}
+              {isLowStock && (
+                <span className="rounded-md bg-amber-500 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-white shadow-2xs animate-pulse">
+                  Only {remainingStock} left
+                </span>
+              )}
+            </div>
           )}
 
           {/* Wishlist Button */}
